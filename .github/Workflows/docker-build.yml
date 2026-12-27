@@ -1,0 +1,19 @@
+name: Docker Build Pipeline
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t student-devops-app:1.0 .
+
+      - name: Run Docker container
+        run: docker run --rm student-devops-app:1.0
